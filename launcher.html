@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lupo Streets Launcher</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 70% 20%,#263d52,#101923 65%);color:#f3f5f7;font:16px Arial,sans-serif;display:grid;place-items:center}
+main{width:min(720px,92vw);padding:48px;background:#101923ef;border:1px solid #ffffff20;border-radius:20px;box-shadow:0 24px 80px #0008}
+h1{font-size:clamp(54px,10vw,90px);line-height:.85;margin:0 0 16px;color:#ffc21c;font-style:italic;letter-spacing:-4px}
+.sub{color:#aab8c7;margin-bottom:36px}.panel{background:#ffffff0b;border:1px solid #ffffff1a;border-radius:12px;padding:20px;margin:20px 0}
+#status{font-size:15px;color:#c5d0de;min-height:24px}#version{color:#8fa3b8;font-size:13px;margin-top:8px}
+button{border:0;border-radius:9px;padding:15px 24px;font-weight:800;font-size:18px;cursor:pointer;background:#ffc21c;color:#17202a;min-width:190px}
+button:disabled{opacity:.45;cursor:not-allowed}button.secondary{background:#34475b;color:white}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.track{height:9px;border-radius:9px;background:#ffffff20;overflow:hidden;margin-top:15px}#bar{height:100%;width:0;background:#6ee58f;transition:width .2s}
+.note{color:#8fa3b8;font-size:12px;line-height:1.6;margin-top:24px}
+</style></head>
+<body><main>
+<h1>LUPO<br>STREETS</h1><div class="sub">DESKTOP GAME CLIENT</div>
+<div class="panel">
+  <div id="status">Sprawdzanie aktualizacji…</div>
+  <div id="version"></div><div class="track"><div id="bar"></div></div>
+  <div class="actions">
+    <button id="main" disabled>SPRAWDZANIE…</button>
+    <button id="retry" class="secondary" hidden>SPRAWDŹ PONOWNIE</button>
+  </div>
+</div>
+<div class="note">Klient sprawdza aktualizacje przed uruchomieniem gry. Jeśli pojawi się nowa wersja, przycisk PLAY zmieni się na UPDATE. Po pobraniu aktualizacji klient uruchomi instalator.</div>
+</main>
+<script>
+const statusEl=document.getElementById('status'),versionEl=document.getElementById('version'),btn=document.getElementById('main'),retry=document.getElementById('retry'),bar=document.getElementById('bar');
+let state='checking';
+function show(s){
+ state=s.state;
+ if(s.version)versionEl.textContent='Wersja: '+s.version;
+ if(state==='checking'){statusEl.textContent='Sprawdzanie, czy jest dostępna nowa wersja…';btn.textContent='SPRAWDZANIE…';btn.disabled=true;retry.hidden=true}
+ else if(state==='current'){statusEl.textContent='Gra jest aktualna. Możesz grać!';btn.textContent='PLAY';btn.disabled=false;retry.hidden=true}
+ else if(state==='available'){statusEl.textContent='Dostępna jest nowa aktualizacja. Pobierz ją, aby zagrać.';btn.textContent='UPDATE';btn.disabled=false;retry.hidden=true}
+ else if(state==='downloading'){statusEl.textContent='Pobieranie aktualizacji…';btn.textContent='POBIERANIE…';btn.disabled=true}
+ else if(state==='downloaded'){statusEl.textContent='Aktualizacja pobrana. Uruchom instalator, aby zakończyć aktualizację.';btn.textContent='ZAINSTALUJ';btn.disabled=false}
+ else if(state==='error'){statusEl.textContent='Nie udało się sprawdzić aktualizacji: '+(s.message||'błąd połączenia');btn.textContent='GRAJ OFFLINE';btn.disabled=false;retry.hidden=false}
+}
+window.lupoLauncher.onStatus(show);
+window.lupoLauncher.onProgress(p=>{show({state:'downloading'});bar.style.width=p.percent+'%';statusEl.textContent='Pobieranie aktualizacji… '+p.percent+'%'});
+btn.addEventListener('click',async()=>{
+ if(state==='available'){
+   show({state:'downloading'});bar.style.width='0%';
+   const r=await window.lupoLauncher.downloadUpdate();
+   if(!r.ok){show({state:'error',message:r.message})}
+ }else if(state==='downloaded'){
+   statusEl.textContent='Instalowanie aktualizacji…';btn.disabled=true;
+   await window.lupoLauncher.installUpdate();
+ }else if(state==='current'||state==='error'){
+   btn.disabled=true;const r=await window.lupoLauncher.launchGame();
+   if(!r.ok){statusEl.textContent=r.message||'Nie można uruchomić gry.';btn.disabled=false}
+ }
+});
+retry.addEventListener('click',()=>location.reload());
+setTimeout(()=>{if(state==='checking'){statusEl.textContent='Serwer aktualizacji nie odpowiedział. Możesz spróbować ponownie.';btn.textContent='GRAJ OFFLINE';btn.disabled=false;retry.hidden=false;state='error'}},12000);
+</script></body></html>
