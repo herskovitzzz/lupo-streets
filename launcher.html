@@ -3,7 +3,7 @@
 <title>Lupo Streets Launcher</title>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 70% 20%,#263d52,#101923 65%);color:#f3f5f7;font:16px Arial,sans-serif;display:grid;place-items:center}
-main{width:min(720px,92vw);padding:48px;background:#101923ef;border:1px solid #ffffff20;border-radius:20px;box-shadow:0 24px 80px #0008}
+main{width:min(720px,92vw);padding:48px;background:#101923eF;border:1px solid #ffffff20;border-radius:20px;box-shadow:0 24px 80px #0008}
 h1{font-size:clamp(54px,10vw,90px);line-height:.85;margin:0 0 16px;color:#ffc21c;font-style:italic;letter-spacing:-4px}
 .sub{color:#aab8c7;margin-bottom:36px}.panel{background:#ffffff0b;border:1px solid #ffffff1a;border-radius:12px;padding:20px;margin:20px 0}
 #status{font-size:15px;color:#c5d0de;min-height:24px}#version{color:#8fa3b8;font-size:13px;margin-top:8px}
@@ -23,7 +23,7 @@ button:disabled{opacity:.45;cursor:not-allowed}button.secondary{background:#3447
     <button id="retry" class="secondary" hidden>SPRAWDŹ PONOWNIE</button>
   </div>
 </div>
-<div class="note">Klient sprawdza aktualizacje przed uruchomieniem gry. Jeśli pojawi się nowa wersja, przycisk PLAY zmieni się na UPDATE. Po pobraniu aktualizacji klient uruchomi instalator.</div>
+<div class="note">Klient sprawdza aktualizacje przed uruchomieniem gry. Jeśli pojawi się nowa wersja, przycisk PLAY zmieni się na UPDATE. Po pobraniu aktualizacji klient zainstaluje ją i uruchomi grę ponownie.</div>
 </main>
 <script>
 const statusEl=document.getElementById('status'),versionEl=document.getElementById('version'),btn=document.getElementById('main'),retry=document.getElementById('retry'),bar=document.getElementById('bar');
@@ -35,7 +35,7 @@ function show(s){
  else if(state==='current'){statusEl.textContent='Gra jest aktualna. Możesz grać!';btn.textContent='PLAY';btn.disabled=false;retry.hidden=true}
  else if(state==='available'){statusEl.textContent='Dostępna jest nowa aktualizacja. Pobierz ją, aby zagrać.';btn.textContent='UPDATE';btn.disabled=false;retry.hidden=true}
  else if(state==='downloading'){statusEl.textContent='Pobieranie aktualizacji…';btn.textContent='POBIERANIE…';btn.disabled=true}
- else if(state==='downloaded'){statusEl.textContent='Aktualizacja pobrana. Uruchom instalator, aby zakończyć aktualizację.';btn.textContent='ZAINSTALUJ';btn.disabled=false}
+ else if(state==='downloaded'){statusEl.textContent='Aktualizacja pobrana. Uruchom ponownie klienta, aby zainstalować i zagrać.';btn.textContent='ZAINSTALUJ I GRAJ';btn.disabled=false}
  else if(state==='error'){statusEl.textContent='Nie udało się sprawdzić aktualizacji: '+(s.message||'błąd połączenia');btn.textContent='GRAJ OFFLINE';btn.disabled=false;retry.hidden=false}
 }
 window.lupoLauncher.onStatus(show);

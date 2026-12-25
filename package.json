@@ -18,10 +18,24 @@
   "build": {
     "appId": "com.lupostreets.game",
     "asar": true,
-    "directories": { "output": "dist" },
-    "files": ["src/**/*", "game/**/*", "launcher.html", "package.json"],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "game/**/*",
+      "launcher.html",
+      "package.json"
+    ],
     "win": {
-      "target": [{ "target": "nsis", "arch": ["x64"] }]
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
     },
     "nsis": {
       "oneClick": false,
@@ -29,10 +43,12 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true
     },
-    "publish": [{
-      "provider": "github",
-      "owner": "herskovitzzz",
-      "repo": "lupo-streets"
-    }]
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "herskovitzzz",
+        "repo": "lupo-streets"
+      }
+    ]
   }
 }
