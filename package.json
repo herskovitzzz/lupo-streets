@@ -1,7 +1,7 @@
 {
   "name": "lupo-streets",
   "productName": "Lupo Streets",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Lupo Streets - desktop game and automatic updater",
   "main": "src/main.js",
   "scripts": {
@@ -47,7 +47,8 @@
       {
         "provider": "github",
         "owner": "herskovitzzz",
-        "repo": "lupo-streets"
+        "repo": "lupo-streets",
+        "releaseType": "release"
       }
     ]
   }
