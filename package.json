@@ -1,7 +1,7 @@
 {
   "name": "lupo-streets",
   "productName": "Lupo Streets",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Lupo Streets - desktop game and automatic updater",
   "main": "src/main.js",
   "scripts": {
@@ -10,10 +10,12 @@
     "dist:win": "electron-builder --win nsis",
     "publish:win": "electron-builder --win nsis --publish always"
   },
+  "dependencies": {
+    "electron-updater": "^6.6.2"
+  },
   "devDependencies": {
     "electron": "^34.0.0",
-    "electron-builder": "^26.0.12",
-    "electron-updater": "^6.6.2"
+    "electron-builder": "^26.0.12"
   },
   "build": {
     "appId": "com.lupostreets.game",
