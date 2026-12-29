@@ -1,7 +1,8 @@
+
 {
   "name": "lupo-streets",
   "productName": "Lupo Streets",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Lupo Streets - desktop game and automatic updater",
   "main": "src/main.js",
   "scripts": {
