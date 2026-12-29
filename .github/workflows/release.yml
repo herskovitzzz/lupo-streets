@@ -1,27 +1,30 @@
+
 name: Build and publish Lupo Streets
+
 on:
   push:
     tags:
       - 'v*'
+
 permissions:
   contents: write
+
 jobs:
   release:
     runs-on: windows-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Prepare game files
-        shell: pwsh
-        run: |
-          if (Test-Path game) { Remove-Item game -Recurse -Force }
-          Expand-Archive -LiteralPath game.zip -DestinationPath game -Force
+
       - name: Install dependencies
         run: npm install
+
       - name: Build and publish Windows installer
         run: npm run dist:win -- --publish always
         env:
