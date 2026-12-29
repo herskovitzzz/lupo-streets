@@ -15,6 +15,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Prepare game files
+        shell: pwsh
+        run: |
+          if (Test-Path game) { Remove-Item game -Recurse -Force }
+          Expand-Archive -LiteralPath game.zip -DestinationPath game -Force
       - name: Install dependencies
         run: npm install
       - name: Build and publish Windows installer
