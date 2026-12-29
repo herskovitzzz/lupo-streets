@@ -5,6 +5,13 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'GitHub release tag to upload to'
+        required: true
+        default: 'v1.0.8'
+        type: string
 
 permissions:
   contents: write
@@ -26,21 +33,26 @@ jobs:
         run: npm install
 
       - name: Build Windows installer
-        run: npm run dist:win -- --publish always
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run dist:win
 
       - name: Upload installer to GitHub Release
         shell: pwsh
         run: |
+          $tag = "${{ inputs.release_tag }}"
+          if (-not $tag) {
+            $tag = "$env:GITHUB_REF_NAME"
+          }
+
           $files = Get-ChildItem dist -File | Where-Object {
             $_.Name -match '\.(exe|blockmap|yml)$'
           }
+
           if (-not ($files | Where-Object { $_.Extension -eq ".exe" })) {
             throw "Installer EXE was not found!"
           }
+
           foreach ($file in $files) {
-            gh release upload "$env:GITHUB_REF_NAME" "$($file.FullName)" --clobber
+            gh release upload "$tag" "$($file.FullName)" --clobber
           }
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
